@@ -51,7 +51,7 @@ export default function Dashboard() {
       try {
         // Query com limite e contagem
         let query = supabase
-          .from('beijaflor_contabilizacao')
+          .from('smartodonto_contabilizacao')
           .select('*', { count: 'exact' })
           .order('timestamp', { ascending: true })
           .limit(ITEMS_PER_PAGE)
@@ -71,7 +71,7 @@ export default function Dashboard() {
         
         // Buscar agendamentos
         let appointmentsQuery = supabase
-          .from('beijaflor_appointments')
+          .from('smartodonto_appointments')
           .select('*', { count: 'exact', head: true })
         
         if (debouncedFilters.start) appointmentsQuery = appointmentsQuery.gte('created_at', debouncedFilters.start)

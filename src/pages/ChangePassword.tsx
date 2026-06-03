@@ -61,7 +61,7 @@ export default function ChangePassword() {
 
       // Buscar usuário atual
       const { data: user, error: fetchError } = await supabase
-        .from('beijaflor_users')
+        .from('smartodonto_users')
         .select('id, email, password_hash')
         .eq('id', userId)
         .maybeSingle()
@@ -87,7 +87,7 @@ export default function ChangePassword() {
 
       // Atualizar senha
       const { error: updateError } = await supabase
-        .from('beijaflor_users')
+        .from('smartodonto_users')
         .update({ password_hash: newPasswordHash, updated_at: new Date().toISOString() })
         .eq('id', userId)
 

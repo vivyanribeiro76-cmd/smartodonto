@@ -114,7 +114,7 @@ export default function Login() {
     try {
       // Buscar usuário por email
       const { data: user, error: fetchError } = await supabase
-        .from('beijaflor_users')
+        .from('smartodonto_users')
         .select('id, email, password_hash, name')
         .eq('email', emailTrimmed)
         .maybeSingle()
